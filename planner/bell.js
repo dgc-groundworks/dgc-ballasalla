@@ -211,11 +211,17 @@
     .bell-empty{font-size:12.5px;color:var(--muted);padding:6px 14px;margin:0}
     .bell-earlier{display:block;width:calc(100% - 16px);margin:10px 8px 0;text-align:left;background:none;border:1px solid var(--bord);border-radius:7px;padding:8px 10px;color:var(--text);font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
     @media (max-width:600px){#bell-panel{top:48px;right:8px;left:8px;width:auto}}
-    /* 14 Nov 2026 (Ash: "have it pop up in the centre, quite wide and big, and have it blur the background") */
-    #bell-panel{top:50%!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%);width:min(980px,94vw)!important;max-width:94vw!important;max-height:min(78vh,760px)!important;border-radius:16px!important;font-size:15px}
+    /* 14 Nov 2026 (Ash: "have them all as pop-ups... with the blurred background and curved edges, the same, bigger, like three-quarters
+       of the size of the screen"; "Notification should have this green theme, not the blue header"): the shared pop-up of the
+       Silverdale app (planner/sdtheme.css --sd-pop-*), with the same sizes and colours written in as a fallback where that file isn't loaded */
+    #bell-panel{top:50%!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%);width:var(--sd-pop-w,min(75vw,1280px))!important;max-width:none!important;height:var(--sd-pop-h,min(75vh,960px));max-height:none!important;border-radius:var(--sd-pop-radius,20px)!important;font-size:15px}
     #bell-panel .bell-text,#bell-panel .bell-card-name{font-size:14.5px}
-    body:has(#bell-panel.open)::after{content:"";position:fixed;inset:0;z-index:9590;background:rgba(10,14,13,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-    @media (max-width:600px){#bell-panel{top:50%!important;left:50%!important;right:auto!important;width:94vw!important;max-height:86vh!important}}`;
+    #bell-panel .bell-head{min-height:56px;padding:0 10px 0 20px;border-bottom:0;background:var(--sd-pop-head,#1F5E5A);color:var(--sd-pop-head-ink,#ffffff)}
+    #bell-panel .bell-head h2{font-size:18px;font-weight:600}
+    #bell-panel .bell-close{color:inherit;font-size:22px;width:40px;height:40px}
+    #bell-panel .bell-body{flex:1;min-height:0}
+    body:has(#bell-panel.open)::after{content:"";position:fixed;inset:0;z-index:9590;background:var(--sd-scrim,rgba(10,14,13,.42));-webkit-backdrop-filter:blur(var(--sd-scrim-blur,6px));backdrop-filter:blur(var(--sd-scrim-blur,6px))}
+    @media (max-width:699.98px){#bell-panel{width:var(--sd-pop-w,calc(100vw - 16px))!important;height:var(--sd-pop-h,calc(100dvh - 16px));border-radius:var(--sd-pop-radius,16px)!important}}`;
     document.head.appendChild(st);
 
     const wrap = document.createElement('div');
