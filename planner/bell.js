@@ -214,7 +214,7 @@
     /* 14 Nov 2026 (Ash: "have them all as pop-ups... with the blurred background and curved edges, the same, bigger, like three-quarters
        of the size of the screen"; "Notification should have this green theme, not the blue header"): the shared pop-up of the
        Silverdale app (planner/sdtheme.css --sd-pop-*), with the same sizes and colours written in as a fallback where that file isn't loaded */
-    #bell-panel{top:50%!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%);width:var(--sd-pop-w,min(75vw,1280px))!important;max-width:none!important;height:var(--sd-pop-h,min(75vh,960px));max-height:none!important;border-radius:var(--sd-pop-radius,20px)!important;font-size:15px}
+    #bell-panel{top:50%!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%);width:var(--sd-pop-w,min(75vw,1280px))!important;max-width:none!important;height:var(--sd-pop-h,min(75vh,960px));max-height:none!important;border-radius:var(--sd-pop-radius,20px)!important;font-size:15px;background:var(--sd-pop-body,var(--surf))}
     #bell-panel .bell-text,#bell-panel .bell-card-name{font-size:14.5px}
     #bell-panel .bell-head{min-height:56px;padding:0 10px 0 20px;border-bottom:0;background:var(--sd-pop-head,#1F5E5A);color:var(--sd-pop-head-ink,#ffffff)}
     #bell-panel .bell-head h2{font-size:18px;font-weight:600}
