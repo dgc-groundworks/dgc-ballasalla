@@ -1217,7 +1217,6 @@ function salariesHTML(sal, view, est) {
       <p class="small muted">Payslip = the figures on the last real payslip summary. Contract = the salary in the signed contract, with tax and NI estimated. Figure not confirmed = a figure someone said; check it. Estimates use the Isle of Man rates (see Rates) and aren't payslips. Tax and NI to pay = income tax plus employee and employer NI. Hover over a figure to see where it came from.</p>`;
   } else h += `<p class="muted" style="margin-top:8px">No salaries entered yet. Add each salaried or office person below (the Planner doesn't hold salaries).</p>`;
   if (salariedInPlanner.length && view === 'dgc') h += `<p class="small sev-warn">Salaried in the Planner but no salary here yet: ${salariedInPlanner.map(s => `<button class="chip" type="button" data-saladd="${esc(s.id)}">${esc(s.name)}: add</button>`).join(' ')}</p>`;
-  h += `<p class="small muted">David Smith is paid weekly on his hours until he moves to salary, so he stays in the hours above.</p>`;
   /* the rule, in plain words, and a director can change it */
   const wd = payWeekday(), rule = payRule(), ps = S.paySet || {};
   h += `<details class="small" style="margin-top:6px"${S.editPaySet ? ' open' : ''}><summary><b>How salaries are paid:</b> once a month, shown in the ${esc(WEEKDAYS[wd])} pay run nearest the pay day</summary>

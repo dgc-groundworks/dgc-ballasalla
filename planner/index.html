@@ -2464,9 +2464,7 @@ async function initResourcePlanner() {
       _sb.from('dgc_staff_leave').select('staff_id,from_date,to_date').lte('from_date', future).gte('to_date', today),
     ]);
     const RES_STAFF_ORDER = [
-      'andrew wynne-smythe','andy wynne-smythe',
-      'john mcloughlin',
-      'david smith',
+      'john mcloughlin',   /* Andy and David left (Ash, 26 Nov 2026) */
       // ── separator ──
       'james cosgrove',
       'dean aaron kearsley',
@@ -2653,7 +2651,7 @@ function renderResourcePlanner() {
     </div>`;
   }).join('');
 
-  const PM_LOWER = new Set(['andrew wynne-smythe','andy wynne-smythe','john mcloughlin','david smith']);
+  const PM_LOWER = new Set(['john mcloughlin']); /* Andy and David left */
   const lastPmIdx = activeStaff.reduce((acc, s, i) => PM_LOWER.has(s.name.toLowerCase()) ? i : acc, -1);
   const activeChips = activeStaff.map((s, i) =>
     chipHtml(s, false) + (i === lastPmIdx && lastPmIdx >= 0 && lastPmIdx < activeStaff.length - 1
@@ -3913,7 +3911,7 @@ function _sessEmail(s) {
 // timeline is view-only for them: no "Is this job complete?" pop-ups, no
 // adding, dragging, stretching, editing or archiving jobs or columns.
 // Add an email here to make another login view-only.
-const TL_VIEW_ONLY = ['india.christian@silverdale.im'];
+const TL_VIEW_ONLY = []; /* India left (26 Nov 2026) */
 // Ash, 7 Oct 2026: he builds and tests the app, so he keeps full editing,
 // but the "Is this job now complete?" question is for John (who knows the
 // answer), not for him. These logins never get that pop-up.
