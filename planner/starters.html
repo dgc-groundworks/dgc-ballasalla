@@ -126,7 +126,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 const REST = SUPABASE_URL + '/rest/v1';
 const FIELDS = ['full_name','job_title','pay_rate','pay_basis','weekly_hours','start_date','hours_text','holiday_text','probation_months','line_manager','first_site','mobile','email','address','accommodation','extras','status','offer_sent_on','accepted_on','contract_sent_on','notes'];
 const DEFAULTS = { pay_basis: 'hour', weekly_hours: 40, probation_months: 6, status: 'Offer drafted',
-  hours_text: '8:00 am to 5:00 pm, Monday to Friday (overtime or shift work as required)',
+  hours_text: '8:00 am to 5:00 pm, Monday to Friday, and Saturdays if and when needed (overtime or shift work as required)',
   holiday_text: '22 days per year (4 to be used during company closure over TT week) plus bank holidays' };
 let session, rows = [], cur = null;
 const $ = id => document.getElementById(id);
