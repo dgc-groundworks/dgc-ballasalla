@@ -124,11 +124,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     </div>
   </div>
   <p id="err" class="flag hide"></p>
-  <p class="muted" style="margin-top:14px;opacity:.7">Holidays 1.3: earned on the hours they came in (8 h a full day's worth, 4 h half, 2 h a quarter); booked in full days only (22 Oct 2026)</p>
+  <p class="muted" style="margin-top:14px;opacity:.7">Holidays 1.6: days before 13 Apr 2026 count as full days worked (28 Nov 2026). Earned on the hours they came in (8 h a full day's worth, 4 h half, 2 h a quarter); booked in full days only (22 Oct 2026)</p>
 </div>
 <script>
 const REST = SUPABASE_URL + '/rest/v1';
 const DAYS_A_YEAR = 22, WORK_DAYS = 260, DAY_H = 8, XMAS_KEEP = 3, TT_KEEP = 4;
+const RECORDS_FROM = '2026-04-13'; // first day of hours in the Planner, for everyone
 // Isle of Man bank holidays. 2027 TT Senior Race Day still to confirm [UNVERIFIED].
 const BANK = new Set(['2026-01-01','2026-04-03','2026-04-06','2026-05-04','2026-05-25','2026-06-05','2026-07-06','2026-08-31','2026-12-25','2026-12-28',
   '2027-01-01','2027-03-26','2027-03-29','2027-05-03','2027-05-31','2027-06-04','2027-07-05','2027-08-30','2027-12-27','2027-12-28']);
@@ -175,6 +176,14 @@ function calc(s, data, uptoIso) {
   const dayH = {};
   data.hours.forEach(h => { if (h.work_date >= from && h.work_date <= today && Number(h.hours) > 0) dayH[h.work_date] = Math.min(DAY_H, Number(h.hours)); });
   const lastWorked = Object.keys(dayH).sort().pop() || null;
+  /* 28 Nov 2026 (Ash, Dean Garrett): the Planner holds nobody's hours before Mon 13 Apr 2026 (the old tracker began then too).
+     Before that date, every working day from the start date counts as a full 8 h day unless it is booked as unpaid leave,
+     the same way the old tracker earned from the start date. Holidays taken before then must be booked in to come off. */
+  if (from < RECORDS_FROM) {
+    const unPre = new Set(data.leave.filter(l => /unpaid/i.test(l.leave_type)).flatMap(l => leaveDays(l, from, RECORDS_FROM)));
+    const d0 = parse(from);
+    while (iso(d0) < RECORDS_FROM && iso(d0) <= today) { const k = iso(d0); if (isWork(d0) && !unPre.has(k) && !(k in dayH)) dayH[k] = DAY_H; d0.setDate(d0.getDate() + 1); }
+  }
   holDays.forEach(d => { if (d <= today) dayH[d] = DAY_H; });
   BANK.forEach(d => { const x = parse(d); if (d >= from && d <= today && x.getDay() > 0 && x.getDay() < 6) dayH[d] = DAY_H; });
   const worked = Object.keys(dayH).sort();
